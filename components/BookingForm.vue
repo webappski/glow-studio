@@ -91,12 +91,13 @@
               />
             </div>
 
-            <button type="submit" class="btn-submit">
+            <button type="submit" class="btn-submit" disabled aria-describedby="demoFormNote">
               <span>{{ m.booking.submit }}</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
             </button>
+            <p id="demoFormNote" class="form-demo-note">{{ m.demo.form }}</p>
           </form>
         </div>
       </div>
@@ -310,6 +311,26 @@ const availableServices = computed(() => {
 
 .btn-submit:hover svg {
   transform: translateX(4px);
+}
+
+/* Demo: the form sends nothing, so the button stays inactive (no hover lift) */
+.btn-submit:disabled,
+.btn-submit:disabled:hover {
+  background: var(--rose);
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.btn-submit:disabled:hover svg {
+  transform: none;
+}
+
+.form-demo-note {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  text-align: center;
 }
 
 @media (min-width: 768px) {

@@ -150,11 +150,15 @@ const ru: Messages = {
     times: [],
   },
   contact: {
-    phone: '+48 58 765 4321',
-    phoneHref: 'tel:+48587654321',
-    email: 'hello@glowstudio.pl',
-    street: 'ul. Świętojańska 120',
-    city: '81-388 Gdynia',
+    phone: '+48 000 000 000',
+    phoneHref: 'tel:+48000000000',
+    email: 'kontakt@example.com',
+    street: 'ul. Przykładowa 1',
+    city: '00-000 Gdynia',
+  },
+  demo: {
+    notice: 'Пример сайта от Webappski — компания вымышленная. Название, адрес, телефон, отзывы, рейтинг и цены придуманы. Форма ничего не отправляет.',
+    form: 'Демонстрационная форма — данные не отправляются',
   },
   footer: {
     ctaBefore: 'Готовы',

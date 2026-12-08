@@ -7,6 +7,8 @@ export default defineNuxtConfig({
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
         { name: 'theme-color', content: '#1A1715' },
+        // Fictional example business — keep it out of search and AI answers
+        { name: 'robots', content: 'noindex, nofollow' },
       ],
       link: [
         { rel: 'preconnect', href: 'https://fonts.googleapis.com' },
@@ -24,4 +26,5 @@ export default defineNuxtConfig({
     }
   },
   css: ['~/assets/css/main.css'],
+  routeRules: { '/**': { headers: { 'X-Robots-Tag': 'noindex' } } },
 });

@@ -150,11 +150,15 @@ const de: Messages = {
     times: [],
   },
   contact: {
-    phone: '+49 89 99998214',
-    phoneHref: 'tel:+498999998214',
-    email: 'hallo@glowstudio.de',
-    street: 'Sendlinger Straße 24',
-    city: '80331 München',
+    phone: '+49 000 0000000',
+    phoneHref: 'tel:+490000000000',
+    email: 'kontakt@example.com',
+    street: 'Beispielstraße 1',
+    city: '00000 München',
+  },
+  demo: {
+    notice: 'Beispiel-Website von Webappski — fiktives Unternehmen. Name, Adresse, Telefon, Kundenstimmen, Bewertung und Preise sind erfunden. Das Formular sendet nichts.',
+    form: 'Demo-Formular — es werden keine Daten gesendet',
   },
   footer: {
     ctaBefore: 'Bereit zu',

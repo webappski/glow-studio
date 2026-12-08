@@ -66,6 +66,7 @@
 
       <div class="footer-bottom">
         <p>&copy; 2026 Glow Studio. {{ m.footer.rights }}</p>
+        <p class="footer-demo">{{ m.demo.notice }}</p>
       </div>
     </div>
   </footer>
@@ -227,6 +228,11 @@ const { m } = useLocale();
   text-align: center;
   font-size: 0.8rem;
   color: rgba(250, 247, 242, 0.3);
+}
+
+.footer-demo {
+  margin-top: 8px;
+  color: rgba(250, 247, 242, 0.65);
 }
 
 @media (min-width: 768px) {

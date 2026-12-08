@@ -1,5 +1,6 @@
 <template>
   <header :class="['nav', { 'nav--scrolled': scrolled }]">
+    <p class="demo-notice">{{ m.demo.notice }}</p>
     <div class="container nav-inner">
       <a href="#" class="nav-logo">Glow Studio</a>
 
@@ -66,12 +67,22 @@ onUnmounted(() => {
   left: 0;
   right: 0;
   z-index: 1000;
-  padding: 20px 0;
   transition: all 0.4s var(--ease);
 }
 
+/* Fictional-business notice: first in the fixed header, so it is always on top and never under the nav.
+   No z-index: the open mobile menu (z-index 5) covers it instead of the other way round. */
+.demo-notice {
+  padding: 6px 16px;
+  background: var(--charcoal);
+  color: var(--cream);
+  font-size: 0.72rem;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
 .nav--scrolled {
-  padding: 12px 0;
   background: rgba(250, 247, 242, 0.92);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -82,6 +93,12 @@ onUnmounted(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  padding-block: 20px;
+  transition: padding 0.4s var(--ease);
+}
+
+.nav--scrolled .nav-inner {
+  padding-block: 12px;
 }
 
 .nav-logo {

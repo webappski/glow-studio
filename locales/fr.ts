@@ -150,11 +150,15 @@ const fr: Messages = {
     times: ['9h00', '10h00', '11h00', '12h00', '13h00', '14h00', '15h00', '16h00', '17h00'],
   },
   contact: {
-    phone: '04 65 71 23 45',
-    phoneHref: 'tel:+33465712345',
-    email: 'bonjour@glowstudio.fr',
-    street: '24 rue de la République',
-    city: '69002 Lyon',
+    phone: '00 00 00 00 00',
+    phoneHref: 'tel:+33000000000',
+    email: 'contact@example.com',
+    street: '1 rue de l’Exemple',
+    city: '00000 Lyon',
+  },
+  demo: {
+    notice: 'Site d’exemple réalisé par Webappski — entreprise fictive. Le nom, l’adresse, le téléphone, les avis, la note et les prix sont inventés. Le formulaire n’envoie rien.',
+    form: 'Formulaire de démonstration — aucune donnée n’est envoyée',
   },
   footer: {
     ctaBefore: 'Prête à',

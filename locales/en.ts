@@ -119,11 +119,15 @@ const en = {
     times: ['9:00 AM', '10:00 AM', '11:00 AM', '12:00 PM', '1:00 PM', '2:00 PM', '3:00 PM', '4:00 PM', '5:00 PM'] as string[],
   },
   contact: {
-    phone: '(512) 555-0147',
-    phoneHref: 'tel:+15125550147',
-    email: 'hello@glowstudio.com',
-    street: '1500 S Congress Ave',
-    city: 'Austin, TX 78704',
+    phone: '(000) 000-0000',
+    phoneHref: 'tel:+10000000000',
+    email: 'contact@example.com',
+    street: '1 Example Street',
+    city: 'Austin, TX 00000',
+  },
+  demo: {
+    notice: 'Example website by Webappski — fictional business. Name, address, phone, reviews, rating and prices are made up. The form sends nothing.',
+    form: 'Demo form — it sends no data',
   },
   footer: {
     ctaBefore: 'Ready to',
