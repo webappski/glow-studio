@@ -66,7 +66,10 @@
 
       <div class="footer-bottom">
         <p>&copy; 2026 Glow Studio. {{ m.footer.rights }}</p>
-        <p class="footer-demo">{{ m.demo.notice }}</p>
+        <p class="footer-demo">
+          {{ m.demo.notice }}
+          <a :href="m.demo.privacyHref" target="_blank" rel="noopener">{{ m.demo.privacy }}</a>
+        </p>
       </div>
     </div>
   </footer>
@@ -233,6 +236,11 @@ const { m } = useLocale();
 .footer-demo {
   margin-top: 8px;
   color: rgba(250, 247, 242, 0.65);
+}
+
+/* main.css strips link underlines; without it the privacy link reads as plain text */
+.footer-demo a {
+  text-decoration: underline;
 }
 
 @media (min-width: 768px) {

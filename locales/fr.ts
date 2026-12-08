@@ -157,7 +157,9 @@ const fr: Messages = {
     city: '00000 Lyon',
   },
   demo: {
-    notice: 'Site d’exemple réalisé par Webappski — entreprise fictive. Le nom, l’adresse, le téléphone, les avis, la note et les prix sont inventés. Le formulaire n’envoie rien.',
+    notice: 'Site d’exemple réalisé par Webappski — entreprise fictive. Le nom, l’adresse, le téléphone, les avis, la note et les prix sont inventés. Le formulaire de réservation n’envoie rien ; l’assistant vocal TypelessForm (Webappski) transmet votre enregistrement pour le convertir en texte — ne lui donnez aucune donnée réelle.',
+    privacy: 'Données personnelles',
+    privacyHref: 'https://webappski.com/en/legal/product-privacy',
     form: 'Formulaire de démonstration — aucune donnée n’est envoyée',
   },
   footer: {

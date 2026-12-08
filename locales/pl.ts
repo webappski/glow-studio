@@ -157,7 +157,9 @@ const pl: Messages = {
     city: '00-000 Gdynia',
   },
   demo: {
-    notice: 'Strona przykładowa Webappski — firma fikcyjna. Nazwa, adres, telefon, opinie, ocena i ceny są zmyślone. Formularz niczego nie wysyła.',
+    notice: 'Strona przykładowa Webappski — firma fikcyjna. Nazwa, adres, telefon, opinie, ocena i ceny są zmyślone. Formularz zapisu niczego nie wysyła; asystent głosowy TypelessForm (Webappski) przesyła nagranie do zamiany na tekst — nie podawaj w nim prawdziwych danych.',
+    privacy: 'Dane osobowe',
+    privacyHref: 'https://webappski.com/pl/legal/product-privacy',
     form: 'Formularz demonstracyjny — nie wysyła danych',
   },
   footer: {

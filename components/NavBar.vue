@@ -1,6 +1,9 @@
 <template>
   <header :class="['nav', { 'nav--scrolled': scrolled }]">
-    <p class="demo-notice">{{ m.demo.notice }}</p>
+    <p class="demo-notice">
+      {{ m.demo.notice }}
+      <a :href="m.demo.privacyHref" target="_blank" rel="noopener">{{ m.demo.privacy }}</a>
+    </p>
     <div class="container nav-inner">
       <a href="#" class="nav-logo">Glow Studio</a>
 
@@ -80,6 +83,11 @@ onUnmounted(() => {
   line-height: 1.4;
   text-align: center;
   overflow-wrap: anywhere;
+}
+
+/* main.css strips link underlines; without it the privacy link reads as plain text */
+.demo-notice a {
+  text-decoration: underline;
 }
 
 .nav--scrolled {

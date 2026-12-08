@@ -126,7 +126,9 @@ const en = {
     city: 'Austin, TX 00000',
   },
   demo: {
-    notice: 'Example website by Webappski — fictional business. Name, address, phone, reviews, rating and prices are made up. The form sends nothing.',
+    notice: 'Example website by Webappski — fictional business. Name, address, phone, reviews, rating and prices are made up. The booking form sends nothing; the TypelessForm voice assistant (Webappski) sends your recording to be converted into text — do not give it any real details.',
+    privacy: 'Personal data',
+    privacyHref: 'https://webappski.com/en/legal/product-privacy',
     form: 'Demo form — it sends no data',
   },
   footer: {

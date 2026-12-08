@@ -157,7 +157,9 @@ const de: Messages = {
     city: '00000 München',
   },
   demo: {
-    notice: 'Beispiel-Website von Webappski — fiktives Unternehmen. Name, Adresse, Telefon, Kundenstimmen, Bewertung und Preise sind erfunden. Das Formular sendet nichts.',
+    notice: 'Beispiel-Website von Webappski — fiktives Unternehmen. Name, Adresse, Telefon, Kundenstimmen, Bewertung und Preise sind erfunden. Das Buchungsformular sendet nichts; der Sprachassistent TypelessForm (Webappski) überträgt Ihre Aufnahme zur Umwandlung in Text — nennen Sie ihm keine echten Daten.',
+    privacy: 'Personenbezogene Daten',
+    privacyHref: 'https://webappski.com/de/legal/product-privacy',
     form: 'Demo-Formular — es werden keine Daten gesendet',
   },
   footer: {
