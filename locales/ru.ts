@@ -160,6 +160,7 @@ const ru: Messages = {
     notice: 'Пример сайта от Webappski — компания вымышленная. Название, адрес, телефон, отзывы, рейтинг и цены придуманы. Форма записи ничего не отправляет; голосовой ассистент TypelessForm (Webappski) передаёт вашу запись на распознавание в текст — не называйте ему настоящих данных.',
     privacy: 'Персональные данные',
     privacyHref: 'https://webappski.com/ru/legal/product-privacy',
+    controller: 'За данные ассистента на этой странице отвечает Lizaveta Isayeuskaya (Webappski), info@webappski.com.',
     form: 'Демонстрационная форма — данные не отправляются',
   },
   footer: {

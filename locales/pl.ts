@@ -160,6 +160,7 @@ const pl: Messages = {
     notice: 'Strona przykładowa Webappski — firma fikcyjna. Nazwa, adres, telefon, opinie, ocena i ceny są zmyślone. Formularz zapisu niczego nie wysyła; asystent głosowy TypelessForm (Webappski) przesyła nagranie do zamiany na tekst — nie podawaj w nim prawdziwych danych.',
     privacy: 'Dane osobowe',
     privacyHref: 'https://webappski.com/pl/legal/product-privacy',
+    controller: 'Administratorem danych z asystenta na tej stronie jest Lizaveta Isayeuskaya (Webappski), info@webappski.com.',
     form: 'Formularz demonstracyjny — nie wysyła danych',
   },
   footer: {

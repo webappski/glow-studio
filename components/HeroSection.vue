@@ -99,7 +99,8 @@ const { m } = useLocale();
   position: relative;
   z-index: 2;
   text-align: center;
-  padding: 120px 20px 80px;
+  /* the fixed header holds the example notice, whose height depends on the language; NavBar.vue publishes it as --nav-h */
+  padding: max(120px, calc(var(--nav-h, 0px) + 32px)) 20px 80px;
   color: var(--white);
 }
 
@@ -289,6 +290,11 @@ const { m } = useLocale();
 }
 
 @media (max-width: 480px) {
+  /* room for the scroll hint under the trust row, now that the taller notice pushes the content down */
+  .hero-content {
+    padding-bottom: 140px;
+  }
+
   .hero-trust {
     gap: 16px;
   }

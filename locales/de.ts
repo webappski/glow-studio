@@ -160,6 +160,7 @@ const de: Messages = {
     notice: 'Beispiel-Website von Webappski — fiktives Unternehmen. Name, Adresse, Telefon, Kundenstimmen, Bewertung und Preise sind erfunden. Das Buchungsformular sendet nichts; der Sprachassistent TypelessForm (Webappski) überträgt Ihre Aufnahme zur Umwandlung in Text — nennen Sie ihm keine echten Daten.',
     privacy: 'Personenbezogene Daten',
     privacyHref: 'https://webappski.com/de/legal/product-privacy',
+    controller: 'Verantwortlich für die Daten aus dem Assistenten auf dieser Seite ist Lizaveta Isayeuskaya (Webappski), info@webappski.com.',
     form: 'Demo-Formular — es werden keine Daten gesendet',
   },
   footer: {

@@ -129,6 +129,7 @@ const en = {
     notice: 'Example website by Webappski — fictional business. Name, address, phone, reviews, rating and prices are made up. The booking form sends nothing; the TypelessForm voice assistant (Webappski) sends your recording to be converted into text — do not give it any real details.',
     privacy: 'Personal data',
     privacyHref: 'https://webappski.com/en/legal/product-privacy',
+    controller: 'The controller of the data from the assistant on this page is Lizaveta Isayeuskaya (Webappski), info@webappski.com.',
     form: 'Demo form — it sends no data',
   },
   footer: {

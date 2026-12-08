@@ -67,7 +67,7 @@
       <div class="footer-bottom">
         <p>&copy; 2026 Glow Studio. {{ m.footer.rights }}</p>
         <p class="footer-demo">
-          {{ m.demo.notice }}
+          {{ m.demo.notice }} {{ m.demo.controller }}
           <a :href="m.demo.privacyHref" target="_blank" rel="noopener">{{ m.demo.privacy }}</a>
         </p>
       </div>

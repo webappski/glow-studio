@@ -1,7 +1,7 @@
 <template>
-  <header :class="['nav', { 'nav--scrolled': scrolled }]">
+  <header ref="headerEl" :class="['nav', { 'nav--scrolled': scrolled }]">
     <p class="demo-notice">
-      {{ m.demo.notice }}
+      {{ m.demo.notice }} {{ m.demo.controller }}
       <a :href="m.demo.privacyHref" target="_blank" rel="noopener">{{ m.demo.privacy }}</a>
     </p>
     <div class="container nav-inner">
@@ -48,6 +48,14 @@ import { ref, onMounted, onUnmounted } from 'vue';
 const { locale, m, setLocale } = useLocale();
 const scrolled = ref(false);
 const menuOpen = ref(false);
+const headerEl = ref<HTMLElement | null>(null);
+let headerObserver: ResizeObserver | null = null;
+
+function publishHeaderHeight() {
+  if (headerEl.value) {
+    document.documentElement.style.setProperty('--nav-h', `${headerEl.value.offsetHeight}px`);
+  }
+}
 
 function handleScroll() {
   scrolled.value = window.scrollY > 80;
@@ -56,10 +64,16 @@ function handleScroll() {
 onMounted(() => {
   window.addEventListener('scroll', handleScroll, { passive: true });
   handleScroll();
+  publishHeaderHeight();
+  if (headerEl.value && 'ResizeObserver' in window) {
+    headerObserver = new ResizeObserver(publishHeaderHeight);
+    headerObserver.observe(headerEl.value);
+  }
 });
 
 onUnmounted(() => {
   window.removeEventListener('scroll', handleScroll);
+  headerObserver?.disconnect();
 });
 </script>
 
