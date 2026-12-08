@@ -3,8 +3,8 @@
     <div class="container">
       <!-- Top: CTA Strip -->
       <div class="footer-cta reveal">
-        <h2 class="cta-title">Ready to <em>Glow</em>?</h2>
-        <a href="#booking" class="cta-btn">Book Your Visit</a>
+        <h2 class="cta-title">{{ m.footer.ctaBefore }} <em>{{ m.footer.ctaEm }}</em>{{ m.footer.ctaAfter }}</h2>
+        <a href="#booking" class="cta-btn">{{ m.footer.cta }}</a>
       </div>
 
       <div class="footer-divider" />
@@ -14,7 +14,7 @@
         <div class="footer-brand reveal reveal-d1">
           <span class="footer-logo">Glow Studio</span>
           <p class="footer-tagline">
-            Premium beauty treatments, crafted with passion since 2018.
+            {{ m.footer.tagline }}
           </p>
           <div class="footer-social">
             <a href="#" aria-label="Instagram" class="social-link">
@@ -38,41 +38,34 @@
         </div>
 
         <div class="footer-col reveal reveal-d2">
-          <h4 class="col-title">Quick Links</h4>
-          <a href="#services">Services</a>
-          <a href="#gallery">Gallery</a>
-          <a href="#team">Our Team</a>
-          <a href="#reviews">Reviews</a>
-          <a href="#booking">Book Now</a>
+          <h4 class="col-title">{{ m.footer.quickLinks }}</h4>
+          <a href="#services">{{ m.nav.services }}</a>
+          <a href="#gallery">{{ m.nav.gallery }}</a>
+          <a href="#team">{{ m.footer.ourTeam }}</a>
+          <a href="#reviews">{{ m.nav.reviews }}</a>
+          <a href="#booking">{{ m.nav.book }}</a>
         </div>
 
         <div class="footer-col reveal reveal-d3">
-          <h4 class="col-title">Contact</h4>
-          <p>ul. Świętojańska 120</p>
-          <p>81-388 Gdynia, Poland</p>
-          <a href="tel:+48587654321">+48 58 765 4321</a>
-          <a href="mailto:hello@glowstudio.pl">hello@glowstudio.pl</a>
+          <h4 class="col-title">{{ m.footer.contact }}</h4>
+          <p>{{ m.contact.street }}</p>
+          <p>{{ m.contact.city }}</p>
+          <a :href="m.contact.phoneHref">{{ m.contact.phone }}</a>
+          <a :href="`mailto:${m.contact.email}`">{{ m.contact.email }}</a>
         </div>
 
         <div class="footer-col reveal reveal-d4">
-          <h4 class="col-title">Hours</h4>
-          <div class="hours-row">
-            <span>Tue – Fri</span>
-            <span>10:00 – 20:00</span>
-          </div>
-          <div class="hours-row">
-            <span>Saturday</span>
-            <span>10:00 – 18:00</span>
-          </div>
-          <div class="hours-row">
-            <span>Sun – Mon</span>
-            <span class="closed">Closed</span>
+          <h4 class="col-title">{{ m.footer.hours }}</h4>
+          <div v-for="(row, i) in m.footer.hoursRows" :key="i" class="hours-row">
+            <span>{{ row.days }}</span>
+            <span v-if="row.time">{{ row.time }}</span>
+            <span v-else class="closed">{{ m.footer.closed }}</span>
           </div>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>&copy; 2026 Glow Studio. All rights reserved.</p>
+        <p>&copy; 2026 Glow Studio. {{ m.footer.rights }}</p>
       </div>
     </div>
   </footer>
@@ -80,6 +73,7 @@
 
 <script setup lang="ts">
 useScrollReveal();
+const { m } = useLocale();
 </script>
 
 <style scoped>

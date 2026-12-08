@@ -3,23 +3,23 @@
     <div class="container">
       <div class="testimonials-layout">
         <div class="testimonials-left reveal reveal--left">
-          <span class="section-label">Testimonials</span>
-          <h2 class="section-title">Loved by<br /><em>Our Clients</em></h2>
+          <span class="section-label">{{ m.reviews.label }}</span>
+          <h2 class="section-title">{{ m.reviews.title }}<br /><em>{{ m.reviews.titleEm }}</em></h2>
           <p class="section-subtitle">
-            Real stories from women who trust us with their beauty
+            {{ m.reviews.subtitle }}
           </p>
           <div class="google-badge">
             <div class="badge-stars">
               <span v-for="n in 5" :key="n" class="star">&#9733;</span>
             </div>
-            <span class="badge-text">4.9 on Google · 200+ reviews</span>
+            <span class="badge-text">{{ m.reviews.badge }}</span>
           </div>
         </div>
 
         <div class="testimonials-right">
           <div
             v-for="(review, i) in reviews"
-            :key="review.name"
+            :key="i"
             :class="['review-card', 'reveal', 'reveal--right', `reveal-d${i + 2}`]"
           >
             <div class="review-header">
@@ -31,7 +31,7 @@
                 </div>
               </div>
             </div>
-            <p class="review-text">&ldquo;{{ review.text }}&rdquo;</p>
+            <p class="review-text">{{ m.reviews.quotes[0] }}{{ review.text }}{{ m.reviews.quotes[1] }}</p>
             <span class="review-service">{{ review.service }}</span>
           </div>
         </div>
@@ -42,38 +42,16 @@
 
 <script setup lang="ts">
 useScrollReveal();
+const { m } = useLocale();
 
-interface Review {
-  name: string;
-  text: string;
-  stars: number;
-  service: string;
-  avatar: string;
-}
-
-const reviews: Review[] = [
-  {
-    name: 'Magdalena K.',
-    text: 'The balayage Karolina did is absolutely stunning. Best salon in Tricity — I recommend it to all my friends!',
-    stars: 5,
-    service: 'Balayage',
-    avatar: 'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=100&q=80',
-  },
-  {
-    name: 'Joanna M.',
-    text: 'I come here every month for gel manicure. Always perfect, always on time. The atmosphere is so relaxing.',
-    stars: 5,
-    service: 'Gel Manicure',
-    avatar: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80',
-  },
-  {
-    name: 'Aleksandra W.',
-    text: 'Had my bridal package here — hair, makeup, nails. Everything was flawless. My wedding day was perfect.',
-    stars: 5,
-    service: 'Bridal Package',
-    avatar: 'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=100&q=80',
-  },
+// Same order as reviews.items in locales/*.ts (name, text, service per language).
+const avatars = [
+  'https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&w=100&q=80',
+  'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=100&q=80',
+  'https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=100&q=80',
 ];
+
+const reviews = computed(() => m.value.reviews.items.map((review, i) => ({ ...review, stars: 5, avatar: avatars[i] })));
 </script>
 
 <style scoped>

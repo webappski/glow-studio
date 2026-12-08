@@ -4,18 +4,33 @@
       <a href="#" class="nav-logo">Glow Studio</a>
 
       <nav class="nav-links" :class="{ 'nav-links--open': menuOpen }">
-        <a href="#services" @click="menuOpen = false">Services</a>
-        <a href="#gallery" @click="menuOpen = false">Gallery</a>
-        <a href="#team" @click="menuOpen = false">Team</a>
-        <a href="#reviews" @click="menuOpen = false">Reviews</a>
-        <a href="#booking" class="nav-cta" @click="menuOpen = false">Book Now</a>
+        <a href="#services" @click="menuOpen = false">{{ m.nav.services }}</a>
+        <a href="#gallery" @click="menuOpen = false">{{ m.nav.gallery }}</a>
+        <a href="#team" @click="menuOpen = false">{{ m.nav.team }}</a>
+        <a href="#reviews" @click="menuOpen = false">{{ m.nav.reviews }}</a>
+        <a href="#booking" class="nav-cta" @click="menuOpen = false">{{ m.nav.book }}</a>
       </nav>
+
+      <div class="nav-lang" role="group" :aria-label="m.nav.language">
+        <button
+          v-for="code in LOCALES"
+          :key="code"
+          type="button"
+          :class="['lang-btn', { 'lang-btn--active': code === locale }]"
+          :aria-pressed="code === locale"
+          :aria-label="LOCALE_NAMES[code]"
+          :lang="code"
+          @click="setLocale(code)"
+        >
+          {{ code.toUpperCase() }}
+        </button>
+      </div>
 
       <button
         class="nav-burger"
         :class="{ 'nav-burger--open': menuOpen }"
         @click="menuOpen = !menuOpen"
-        aria-label="Toggle menu"
+        :aria-label="m.nav.menu"
       >
         <span /><span /><span />
       </button>
@@ -26,6 +41,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue';
 
+const { locale, m, setLocale } = useLocale();
 const scrolled = ref(false);
 const menuOpen = ref(false);
 
@@ -140,6 +156,53 @@ onUnmounted(() => {
   transform: translateY(-1px);
 }
 
+/* Language switcher — always visible, next to the burger on mobile */
+.nav-lang {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+  margin-right: 14px;
+  position: relative;
+  z-index: 10;
+}
+
+.lang-btn {
+  padding: 4px 6px;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 100px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+}
+
+.lang-btn:hover,
+.lang-btn--active {
+  color: var(--white);
+}
+
+.lang-btn--active {
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.nav--scrolled .lang-btn {
+  color: var(--text-light);
+}
+
+.nav--scrolled .lang-btn:hover,
+.nav--scrolled .lang-btn--active {
+  color: var(--charcoal);
+}
+
+.nav--scrolled .lang-btn--active {
+  border-color: var(--rose);
+}
+
 /* Burger */
 .nav-burger {
   display: flex;
@@ -208,9 +271,16 @@ onUnmounted(() => {
   margin-top: 12px;
 }
 
-@media (min-width: 768px) {
+/* 1024, not 768: with the language switcher, de/ru/pl links no longer fit on one line below ~900px */
+@media (min-width: 1024px) {
   .nav-links {
     display: flex;
+    margin-left: auto;
+  }
+
+  .nav-lang {
+    margin-left: 28px;
+    margin-right: 0;
   }
 
   .nav-burger {

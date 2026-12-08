@@ -2,17 +2,17 @@
   <section id="team" class="team">
     <div class="container">
       <div class="team-header reveal">
-        <span class="section-label">Meet the Artists</span>
-        <h2 class="section-title">Our Team</h2>
+        <span class="section-label">{{ m.team.label }}</span>
+        <h2 class="section-title">{{ m.team.title }}</h2>
         <p class="section-subtitle">
-          Passionate professionals who make the magic happen
+          {{ m.team.subtitle }}
         </p>
       </div>
 
       <div class="team-grid">
         <div
           v-for="(member, i) in team"
-          :key="member.name"
+          :key="i"
           :class="['team-card', 'reveal', `reveal-d${i + 1}`]"
         >
           <div class="team-photo">
@@ -32,40 +32,17 @@
 
 <script setup lang="ts">
 useScrollReveal();
+const { m } = useLocale();
 
-interface TeamMember {
-  name: string;
-  role: string;
-  experience: string;
-  photo: string;
-}
-
-const team: TeamMember[] = [
-  {
-    name: 'Marta',
-    role: 'Hair Colorist & Stylist',
-    experience: '12 years of experience',
-    photo: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80',
-  },
-  {
-    name: 'Karolina',
-    role: 'Nail Artist',
-    experience: '8 years of experience',
-    photo: 'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=400&q=80',
-  },
-  {
-    name: 'Ewa',
-    role: 'Skin Care Specialist',
-    experience: '10 years of experience',
-    photo: 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
-  },
-  {
-    name: 'Natalia',
-    role: 'Lash & Brow Expert',
-    experience: '6 years of experience',
-    photo: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80',
-  },
+// Same order as team.members in locales/*.ts (name, role, experience per language).
+const photos = [
+  'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80',
+  'https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=400&q=80',
+  'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80',
+  'https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80',
 ];
+
+const team = computed(() => m.value.team.members.map((member, i) => ({ ...member, photo: photos[i] })));
 </script>
 
 <style scoped>

@@ -3,51 +3,52 @@
     <div class="hero-bg">
       <img
         src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1920&q=80"
-        alt="Glow Studio salon interior"
+        :alt="m.hero.imgAlt"
         class="hero-img"
       />
     </div>
     <div class="hero-overlay" />
 
     <div class="container hero-content">
-      <span class="hero-label anim-in anim-d1">Premium Beauty Salon</span>
+      <span class="hero-label anim-in anim-d1">{{ m.hero.label }}</span>
       <h1 class="hero-title anim-in anim-d2">
-        Your Beauty,<br />
-        <em>Our Passion</em>
+        {{ m.hero.title }}<br />
+        <em>{{ m.hero.titleEm }}</em>
       </h1>
       <p class="hero-subtitle anim-in anim-d3">
-        Curated treatments for hair, skin and soul — in the heart of Gdynia
+        {{ m.hero.subtitle }}
       </p>
       <div class="hero-actions anim-in anim-d4">
-        <a href="#booking" class="hero-btn">Book Your Visit</a>
-        <a href="#services" class="hero-btn-ghost">View Services</a>
+        <a href="#booking" class="hero-btn">{{ m.hero.book }}</a>
+        <a href="#services" class="hero-btn-ghost">{{ m.hero.viewServices }}</a>
       </div>
       <div class="hero-trust anim-in anim-d5">
         <div class="trust-item">
-          <span class="trust-num">4.9</span>
-          <span class="trust-label">Google Rating</span>
+          <span class="trust-num">{{ m.hero.ratingNum }}</span>
+          <span class="trust-label">{{ m.hero.rating }}</span>
         </div>
         <div class="trust-divider" />
         <div class="trust-item">
           <span class="trust-num">8+</span>
-          <span class="trust-label">Years Experience</span>
+          <span class="trust-label">{{ m.hero.years }}</span>
         </div>
         <div class="trust-divider" />
         <div class="trust-item">
-          <span class="trust-num">2k+</span>
-          <span class="trust-label">Happy Clients</span>
+          <span class="trust-num">{{ m.hero.clientsNum }}</span>
+          <span class="trust-label">{{ m.hero.clients }}</span>
         </div>
       </div>
     </div>
 
     <div class="hero-scroll anim-in anim-d6">
       <div class="scroll-line" />
-      <span class="scroll-text">Scroll</span>
+      <span class="scroll-text">{{ m.hero.scroll }}</span>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+const { m } = useLocale();
 </script>
 
 <style scoped>

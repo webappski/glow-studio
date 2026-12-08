@@ -2,11 +2,10 @@ export default defineNuxtConfig({
   compatibilityDate: '2025-01-01',
   app: {
     head: {
-      title: 'Glow Studio — Premium Beauty Salon in Gdynia',
+      // title, description and <html lang> are set per language in pages/index.vue (locales/*.ts)
       meta: [
         { charset: 'utf-8' },
         { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { name: 'description', content: 'Premium hair, nails, skin care and wellness treatments in Gdynia. Book online or by voice.' },
         { name: 'theme-color', content: '#1A1715' },
       ],
       link: [

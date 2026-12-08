@@ -2,17 +2,17 @@
   <section id="services" class="services">
     <div class="container">
       <div class="services-header reveal">
-        <span class="section-label">What We Do</span>
-        <h2 class="section-title">Our Treatments</h2>
+        <span class="section-label">{{ m.services.label }}</span>
+        <h2 class="section-title">{{ m.services.title }}</h2>
         <p class="section-subtitle">
-          Every visit is a ritual — crafted with precision, delivered with care
+          {{ m.services.subtitle }}
         </p>
       </div>
 
       <div class="services-grid">
         <a
           v-for="(service, i) in services"
-          :key="service.title"
+          :key="i"
           href="#booking"
           :class="['service-card', 'reveal', 'reveal--scale', `reveal-d${i + 1}`]"
         >
@@ -24,7 +24,7 @@
             <h3 class="card-title">{{ service.title }}</h3>
             <p class="card-desc">{{ service.desc }}</p>
             <div class="card-footer">
-              <span class="card-price">from €{{ service.price }}</span>
+              <span class="card-price">{{ service.price }}</span>
               <span class="card-arrow">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M7 17L17 7M17 7H7M17 7v10" />
@@ -40,52 +40,19 @@
 
 <script setup lang="ts">
 useScrollReveal();
+const { m } = useLocale();
 
-interface ServiceItem {
-  title: string;
-  desc: string;
-  price: number;
-  image: string;
-}
-
-const services: ServiceItem[] = [
-  {
-    title: 'Hair',
-    desc: 'Cuts, Coloring, Balayage, Keratin & Styling',
-    price: 25,
-    image: 'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80',
-  },
-  {
-    title: 'Nails',
-    desc: 'Classic & Gel Manicure, Nail Art, Pedicure',
-    price: 25,
-    image: 'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80',
-  },
-  {
-    title: 'Face',
-    desc: 'Facials, HydraFacial, Brow & Lash Treatments',
-    price: 20,
-    image: 'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80',
-  },
-  {
-    title: 'Body',
-    desc: 'Relaxation Massage, Body Wraps, Waxing',
-    price: 25,
-    image: 'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80',
-  },
-  {
-    title: 'Lashes',
-    desc: 'Extensions, Refills, Volume Lashes',
-    price: 45,
-    image: 'https://images.unsplash.com/photo-1583001931096-959e9a1a6223?auto=format&fit=crop&w=600&q=80',
-  },
-  {
-    title: 'Bridal',
-    desc: 'Complete Bridal Packages & Group Bookings',
-    price: 150,
-    image: 'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80',
-  },
+// Same order as services.items in locales/*.ts (title, description, price per language).
+const images = [
+  'https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1604654894610-df63bc536371?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1544161515-4ab6ce6db874?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1583001931096-959e9a1a6223?auto=format&fit=crop&w=600&q=80',
+  'https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=600&q=80',
 ];
+
+const services = computed(() => m.value.services.items.map((item, i) => ({ ...item, image: images[i] })));
 </script>
 
 <style scoped>

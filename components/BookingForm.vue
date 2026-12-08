@@ -6,51 +6,51 @@
         <div class="booking-visual reveal reveal--left">
           <img
             src="https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=800&q=80"
-            alt="Glow Studio atmosphere"
+            :alt="m.booking.imgAlt"
             class="booking-img"
           />
           <div class="booking-img-overlay" />
           <div class="booking-img-text">
-            <span class="img-tagline">Your glow awaits</span>
+            <span class="img-tagline">{{ m.booking.tagline }}</span>
             <div class="img-contact">
-              <p>Or call us directly</p>
-              <a href="tel:+48587654321" class="img-phone">+48 58 765 4321</a>
+              <p>{{ m.booking.callUs }}</p>
+              <a :href="m.contact.phoneHref" class="img-phone">{{ m.contact.phone }}</a>
             </div>
           </div>
         </div>
 
         <!-- Right: Form -->
         <div class="booking-form-wrap reveal reveal--right reveal-d2">
-          <span class="section-label">Appointment</span>
-          <h2 class="section-title">Book Your Visit</h2>
+          <span class="section-label">{{ m.booking.label }}</span>
+          <h2 class="section-title">{{ m.booking.title }}</h2>
           <p class="section-subtitle" style="margin-bottom: 2rem;">
-            Pick a service and we'll take care of the rest
+            {{ m.booking.subtitle }}
           </p>
 
           <form class="form" @submit.prevent>
             <div class="form-row">
               <div class="field">
-                <label for="fullName">Your Name</label>
-                <input id="fullName" name="fullName" type="text" placeholder="Anna Nowak" />
+                <label for="fullName">{{ m.booking.name }}</label>
+                <input id="fullName" name="fullName" type="text" :placeholder="m.booking.namePlaceholder" />
               </div>
               <div class="field">
-                <label for="phone">Phone</label>
-                <input id="phone" name="phone" type="tel" placeholder="+48 500 123 456" />
+                <label for="phone">{{ m.booking.phone }}</label>
+                <input id="phone" name="phone" type="tel" :placeholder="m.booking.phonePlaceholder" />
               </div>
             </div>
 
             <div class="form-row">
               <div class="field">
-                <label for="serviceCategory">Service</label>
+                <label for="serviceCategory">{{ m.booking.service }}</label>
                 <select id="serviceCategory" name="serviceCategory" v-model="selectedCategory">
-                  <option value="" disabled>Choose service...</option>
+                  <option value="" disabled>{{ m.booking.chooseService }}</option>
                   <option v-for="cat in categories" :key="cat" :value="cat">
-                    {{ cat }}
+                    {{ m.booking.options[cat] ?? cat }}
                   </option>
                 </select>
               </div>
               <div class="field">
-                <label for="specificService">Treatment</label>
+                <label for="specificService">{{ m.booking.treatment }}</label>
                 <select
                   id="specificService"
                   name="specificService"
@@ -58,10 +58,10 @@
                   :disabled="!selectedCategory"
                 >
                   <option value="" disabled>
-                    {{ selectedCategory ? 'Choose treatment...' : 'Select service first' }}
+                    {{ selectedCategory ? m.booking.chooseTreatment : m.booking.selectServiceFirst }}
                   </option>
                   <option v-for="svc in availableServices" :key="svc" :value="svc">
-                    {{ svc }}
+                    {{ m.booking.options[svc] ?? svc }}
                   </option>
                 </select>
               </div>
@@ -69,30 +69,30 @@
 
             <div class="form-row">
               <div class="field">
-                <label for="preferredDate">Date</label>
+                <label for="preferredDate">{{ m.booking.date }}</label>
                 <input id="preferredDate" name="preferredDate" type="date" />
               </div>
               <div class="field">
-                <label for="preferredTime">Time</label>
+                <label for="preferredTime">{{ m.booking.time }}</label>
                 <select id="preferredTime" name="preferredTime">
-                  <option value="" disabled selected>Choose time...</option>
-                  <option v-for="t in timeSlots" :key="t" :value="t">{{ t }}</option>
+                  <option value="" disabled selected>{{ m.booking.chooseTime }}</option>
+                  <option v-for="(t, i) in timeSlots" :key="t" :value="t">{{ m.booking.times[i] ?? t }}</option>
                 </select>
               </div>
             </div>
 
             <div class="field">
-              <label for="notes">Notes <span class="optional">(optional)</span></label>
+              <label for="notes">{{ m.booking.notes }} <span class="optional">{{ m.booking.optional }}</span></label>
               <textarea
                 id="notes"
                 name="notes"
                 rows="3"
-                placeholder="Allergies, preferences, special requests..."
+                :placeholder="m.booking.notesPlaceholder"
               />
             </div>
 
             <button type="submit" class="btn-submit">
-              <span>Confirm Booking</span>
+              <span>{{ m.booking.submit }}</span>
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M5 12h14M12 5l7 7-7 7" />
               </svg>
@@ -108,6 +108,9 @@
 import { ref, computed } from 'vue';
 
 useScrollReveal();
+const { m } = useLocale();
+
+// Option values stay English (stable for the voice widget); visible text comes from m.booking.options.
 
 const servicesByCategory: Record<string, string[]> = {
   'Hair': ['Haircut & Blow-dry', 'Hair Coloring', 'Highlights / Balayage', 'Keratin Treatment', 'Styling / Updo'],

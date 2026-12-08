@@ -2,10 +2,10 @@
   <section id="gallery" class="gallery noise-overlay">
     <div class="container">
       <div class="gallery-header reveal">
-        <span class="section-label">Our Work</span>
-        <h2 class="section-title" style="color: var(--cream);">Studio Gallery</h2>
+        <span class="section-label">{{ m.gallery.label }}</span>
+        <h2 class="section-title" style="color: var(--cream);">{{ m.gallery.title }}</h2>
         <p class="section-subtitle" style="color: rgba(250,247,242,0.55);">
-          Every client leaves glowing — here's the proof
+          {{ m.gallery.subtitle }}
         </p>
       </div>
 
@@ -27,52 +27,19 @@
 
 <script setup lang="ts">
 useScrollReveal();
+const { m } = useLocale();
 
-interface GalleryImage {
-  src: string;
-  alt: string;
-  tag: string;
-  span: string;
-}
-
-const images: GalleryImage[] = [
-  {
-    src: 'https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=80',
-    alt: 'Hair styling session',
-    tag: 'Hair',
-    span: 'wide',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=600&q=80',
-    alt: 'Hair coloring',
-    tag: 'Balayage',
-    span: 'normal',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=600&q=80',
-    alt: 'Spa treatment',
-    tag: 'Spa',
-    span: 'normal',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=600&q=80',
-    alt: 'Beautiful result',
-    tag: 'Styling',
-    span: 'normal',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80',
-    alt: 'Salon atmosphere',
-    tag: 'Our Space',
-    span: 'wide',
-  },
-  {
-    src: 'https://images.unsplash.com/photo-1457972729786-0411a3b2b626?auto=format&fit=crop&w=600&q=80',
-    alt: 'Nail art detail',
-    tag: 'Nails',
-    span: 'normal',
-  },
+// Same order as gallery.items in locales/*.ts (alt text and tag per language).
+const photos = [
+  { src: 'https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=80', span: 'wide' },
+  { src: 'https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=600&q=80', span: 'normal' },
+  { src: 'https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=600&q=80', span: 'normal' },
+  { src: 'https://images.unsplash.com/photo-1487412720507-e7ab37603c6f?auto=format&fit=crop&w=600&q=80', span: 'normal' },
+  { src: 'https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=800&q=80', span: 'wide' },
+  { src: 'https://images.unsplash.com/photo-1457972729786-0411a3b2b626?auto=format&fit=crop&w=600&q=80', span: 'normal' },
 ];
+
+const images = computed(() => photos.map((photo, i) => ({ ...photo, ...m.value.gallery.items[i] })));
 </script>
 
 <style scoped>
